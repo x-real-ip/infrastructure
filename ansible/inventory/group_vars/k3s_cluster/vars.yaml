@@ -51,7 +51,7 @@ sealed_secrets:
   name: "sealed-secrets"
   namespace: "kube-system"
   # renovate: datasource=github-releases depName=bitnami-labs/sealed-secrets extractVersion=^v(?<version>\d+\.\d+\.\d+)$
-  image_tag: "0.39.1"
+  image_tag: "0.41.2"
   sealed_secret_customkeys_2_tls_key:
     "{{ vault_sealed_secret_customkeys_2_tls_key }}"
 
