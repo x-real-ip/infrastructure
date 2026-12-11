@@ -35,7 +35,7 @@ argocd:
   name: argocd-core
   namespace: argocd
   # renovate: datasource=github-releases depName=argoproj/argo-cd
-  version: "v3.5.5"
+  version: "v3.6.6"
 
 kube_vip:
   deploy: true
