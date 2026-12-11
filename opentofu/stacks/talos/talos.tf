@@ -30,6 +30,9 @@ locals {
 
   # Applied to the control planes only.
   controlplane_patch = {
+    cluster = {
+      allowSchedulingOnControlPlanes = local.schedule_on_controlplanes
+    }
     machine = {
       network = {
         interfaces = [{
