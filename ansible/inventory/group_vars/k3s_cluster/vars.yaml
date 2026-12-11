@@ -17,6 +17,7 @@ output_file_location: "/home/coen/Downloads/"
 k3s_token: "{{ vault_k3s_token }}"
 
 # k3s version to install https://update.k3s.io/v1-release/channels/stable
+# renovate: datasource=github-releases depName=k3s-io/k3s
 k3s_version: "v1.37.1+k3s1"
 
 # https://docs.k3s.io/installation/registry-mirror
@@ -33,13 +34,15 @@ argocd:
   deploy: true
   name: argocd-core
   namespace: argocd
-  version: "v3.5.5" # curl -s https://api.github.com/repos/argoproj/argo-cd/releases/latest | jq -r .tag_name
+  # renovate: datasource=github-releases depName=argoproj/argo-cd
+  version: "v3.5.5"
 
 kube_vip:
   deploy: true
   name: "kube-vip"
   namespace: "kube-system"
-  image_tag: "v1.2.4" # curl -s https://api.github.com/repos/kube-vip/kube-vip/releases/latest | jq -r .tag_name
+  # renovate: datasource=github-releases depName=kube-vip/kube-vip
+  image_tag: "v1.2.4"
   apiserver_endpoint: "10.0.100.100"
   flannel_iface: "ens18"
 
@@ -47,7 +50,8 @@ sealed_secrets:
   deploy: true
   name: "sealed-secrets"
   namespace: "kube-system"
-  image_tag: "0.39.1" # curl -sL https://github.com/bitnami-labs/sealed-secrets/releases/latest | grep -oP 'tag/v\K[^"]+' | head -1
+  # renovate: datasource=github-releases depName=bitnami-labs/sealed-secrets extractVersion=^v(?<version>\d+\.\d+\.\d+)$
+  image_tag: "0.39.1"
   sealed_secret_customkeys_2_tls_key:
     "{{ vault_sealed_secret_customkeys_2_tls_key }}"
 

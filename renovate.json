@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>x-real-ip/github-actions:renovate-preset"],
+  "packageRules": [
+    {
+      "description": "k3s versions look like v1.37.1+k3s1; the +k3sN part counts as a build number.",
+      "matchPackageNames": ["k3s-io/k3s"],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\+k3s(?<build>\\d+)$"
+    }
+  ]
+}
