@@ -42,7 +42,7 @@ kube_vip:
   name: "kube-vip"
   namespace: "kube-system"
   # renovate: datasource=github-releases depName=kube-vip/kube-vip
-  image_tag: "v1.2.4"
+  image_tag: "v1.3.2"
   apiserver_endpoint: "10.0.100.100"
   flannel_iface: "ens18"
 
