@@ -34,9 +34,14 @@ locals {
   disk_datastore  = "vm-storage"
   pool            = "kubernetes"
 
-  # Sizing per role. A node can override any of these in local.nodes.
+  # Let workloads run on the control planes. With no workers in local.nodes
+  # this must stay true, or nothing but the control plane can be scheduled.
+  schedule_on_controlplanes = true
+
+  # Sizing per role. A node can override any of these in local.nodes. The
+  # control planes are sized for workloads too, see schedule_on_controlplanes.
   roles = {
-    controlplane = { cpu = 2, memory = 4096, disk = 32 }
+    controlplane = { cpu = 4, memory = 8192, disk = 64 }
     worker       = { cpu = 4, memory = 8192, disk = 64 }
   }
 
@@ -46,8 +51,9 @@ locals {
     talos-mst-01 = { role = "controlplane", host = "pve-a", vm_id = 401, ip = "10.0.100.111" }
     talos-mst-02 = { role = "controlplane", host = "pve-b", vm_id = 402, ip = "10.0.100.112" }
     talos-mst-03 = { role = "controlplane", host = "pve-a", vm_id = 403, ip = "10.0.100.113" }
-    talos-wkr-01 = { role = "worker", host = "pve-a", vm_id = 411, ip = "10.0.100.121" }
-    talos-wkr-02 = { role = "worker", host = "pve-b", vm_id = 412, ip = "10.0.100.122" }
+    # Workers, for later:
+    # talos-wkr-01 = { role = "worker", host = "pve-a", vm_id = 411, ip = "10.0.100.121" }
+    # talos-wkr-02 = { role = "worker", host = "pve-b", vm_id = 412, ip = "10.0.100.122" }
   }
 
   vms = { for name, n in local.nodes : name => merge(local.roles[n.role], n) }
